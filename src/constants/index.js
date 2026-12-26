@@ -103,9 +103,9 @@ Pioneered the curriculum for a new pilot program at a traditional tuition centre
     type: "other",
     role: "Freelance Full-Stack Developer",
     company: "Eduplan",
-    description: `Rebuilt a study-planning platform for students in Malaysia as the only developer. The app is in pre-launch development, in English, Chinese and Malay, with separate areas for students, staff, schools and event partners.
+    description: `Rebuilt a study-planning platform for students in Malaysia as the only developer. The app is in English, Chinese and Malay, with separate areas for students, staff, schools and event partners.
 
-Worked directly with two non-technical founders: turned their briefs into requirements and task lists, explained technical options in plain language, and reported progress regularly.
+Worked daily with a non-technical co-founder: turned briefs into requirements and task lists, explained technical options in plain language, and reported progress regularly.
 
 Raised home page mobile PageSpeed from the original site's 85 to 99–100 and cut LCP from 2.8 s to 1.1 s (lab tests).
 
