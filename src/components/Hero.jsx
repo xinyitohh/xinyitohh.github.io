@@ -33,10 +33,11 @@ const Hero = () => {
             </a>
             <a
               href="/Toh_Xin_Yi_CV.pdf"
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-5 py-2.5 border border-gray-200 text-gray-700 text-sm font-medium rounded-lg hover:border-gray-400 transition-colors"
             >
-              Download CV
+              View CV
             </a>
             <a
               href="https://github.com/xinyitohh"
