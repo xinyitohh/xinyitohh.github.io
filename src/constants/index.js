@@ -23,12 +23,28 @@ import mediBookChatbot4 from "/assets/projects/medibook/medibook_chatbot4.png";
 import mediBookReport1 from "/assets/projects/medibook/medibook_report1.png";
 import mediBookReport2 from "/assets/projects/medibook/medibook_report2.png";
 
-export const HERO_CONTENT = `Software Engineering graduate (CGPA 3.66) with production internship experience at iFAST Global Hub AI, building Flutter features across two live fintech apps shipped in Singapore and the UK.`;
+export const HERO_CONTENT = `Fullstack Developer working with Go and Flutter, and a Software Engineering graduate (CGPA 3.66). I own a Flutter calling app at DLHA Tech, and previously shipped features in two live fintech apps at iFAST Global Hub AI.`;
 
-export const ABOUT_TEXT = `Software Engineering graduate from APU (CGPA 3.66). I interned at iFAST Global Hub AI building Flutter features for enterprise banking apps across Singapore and the UK, which gave me hands-on experience in writing maintainable, production-grade code. I'm passionate about what I do and love inspiring others with it. (just like how others inspired me!)
+export const ABOUT_TEXT = `Software Engineering graduate from APU (CGPA 3.66). I'm now a Fullstack Developer at DLHA Tech, working across Go services, web and a Flutter mobile app. Before that I interned at iFAST Global Hub AI, building Flutter features for fintech apps across Singapore and the UK. Mobile development is what I enjoy most. I'm passionate about what I do and love inspiring others with it. (just like how others inspired me!)
 Outside of coding, I like to be in natural surroundings ^_^`;
 
 export const EXPERIENCES = [
+  {
+    type: "work",
+    year: "Aug 2026 – Present",
+    role: "Fullstack Developer",
+    company: "DLHA Tech Sdn Bhd",
+    description: `Work across an AI API gateway (Go, Vue) and a VoIP/SMS product, and own the product's Flutter mobile app, which is in pre-launch development.
+
+Traced first-call timeouts to a blocking call server and cut the longest dialling wait from over 30 seconds to a few seconds.
+
+Automated signed Android builds and tester delivery, and built in-app updates with optional and forced versions.
+
+Built billing features in Go: Stripe webhooks, refund reconciliation twice a day, and call minutes charged from carrier records.
+
+Built a RAG docs assistant with hybrid search, an answer cache and a 65-question test set for search quality, plus a support ticketing system and admin reports.`,
+    technologies: ["Go", "Vue", "Flutter", "Stripe", "RAG", "Codemagic", "Sentry"],
+  },
   {
     type: "work",
     year: "May 2025 – Sep 2025",
@@ -82,6 +98,19 @@ Pioneered the curriculum for a new pilot program at a traditional tuition centre
     company: "Asia Pacific University",
     description: `Supported the planning and execution of campus entrepreneurship initiatives, including Startup Weekend. Assisted with event logistics, participant coordination, and ensuring smooth operations for various student innovation events.`,
     technologies: ["Event Coordination", "Logistics", "Teamwork"],
+  },
+  {
+    type: "other",
+    role: "Freelance Full-Stack Developer",
+    company: "Eduplan",
+    description: `Rebuilt a study-planning platform for students in Malaysia as the only developer. The app is in pre-launch development, in English, Chinese and Malay, with separate areas for students, staff, schools and event partners.
+
+Worked directly with two non-technical founders: turned their briefs into requirements and task lists, explained technical options in plain language, and reported progress regularly.
+
+Raised home page mobile PageSpeed from the original site's 85 to 99–100 and cut LCP from 2.8 s to 1.1 s (lab tests).
+
+Set up AI reading of university fee documents with per-value confidence and staff review.`,
+    technologies: ["Next.js", "TypeScript", "Firebase", "Cloudflare Workers", "GitHub Actions"],
   },
 ];
 
@@ -289,6 +318,7 @@ export const CERTIFICATIONS = [
 
 export const SKILLS = {
   Languages: [
+    "Go",
     "Python",
     "Java",
     "Dart",
@@ -303,8 +333,11 @@ export const SKILLS = {
     "Spring Boot",
     "Next.js",
     "React",
+    "Vue",
     "ASP.NET",
     "Tailwind CSS",
+    "PostgreSQL",
+    "Redis",
     "Docker",
     "Terraform",
     "GitHub Actions",
@@ -330,6 +363,8 @@ export const SKILLS = {
   ],
   Concepts: [
     "Agile/Scrum",
+    "AI-Native Development",
+    "RAG",
     "RESTful APIs",
     "CI/CD",
     "Serverless Architecture",

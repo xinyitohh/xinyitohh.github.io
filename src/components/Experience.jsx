@@ -9,7 +9,7 @@ const ExperienceItem = ({ experience, accent }) => (
             <span className="hidden sm:inline text-gray-300 mx-1">·</span>
             <span className="text-gray-600 text-sm">{experience.company}</span>
         </div>
-        <p className="text-xs text-gray-400 mb-3">{experience.year}</p>
+        <p className="text-xs text-gray-400 mb-3">{experience.year ?? "Part-time"}</p>
         <p className="text-gray-600 text-sm leading-relaxed whitespace-pre-line mb-3">
             {experience.description}
         </p>

@@ -30,6 +30,7 @@ const TextBadge = badge("#9ca3af", "Tx");
 
 export const ICON_MAP = {
   // Languages
+  "Go":            Go,
   "Python":        Python,
   "Java":          Java,
   "Dart":          Dart,
@@ -41,6 +42,7 @@ export const ICON_MAP = {
   "Spring Boot":   Spring,
   "Next.js":       NextJs,
   "React":         React,
+  "Vue":           VueJs,
   "ASP.NET":       CSharp,
   "Tailwind CSS":  TailwindCSS,
   "Docker":        Docker,
