@@ -353,12 +353,6 @@ Patient chatbot: Amazon Lex routes intents — booking requests invoke a Lambda 
     ],
     architectureImg: mediBookArchitecture,
   },
-  {
-    title: "Direct Booking AI Assistant POC",
-    description:
-      "Identified a business pain point for a local glamping hostel losing 20% of revenue to third-party booking platforms. Pitched and developed a technical Proof-of-Concept (POC) for a direct booking flow featuring a WhatsApp AI chatbot to automate inquiries and reservations.",
-    technologies: ["Flutter", "n8n", "Twilio", "WhatsApp API"],
-  },
 ];
 
 export const BOOKS = [
