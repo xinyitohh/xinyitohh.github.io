@@ -34,15 +34,59 @@ export const EXPERIENCES = [
     year: "Aug 2026 – Present",
     role: "Fullstack Developer",
     company: "DLHA Tech Sdn Bhd",
-    description: `Work across an AI API gateway (Go, Vue) and a VoIP/SMS product, and own the product's Flutter mobile app, which is in pre-launch development.
-
-Traced first-call timeouts to a blocking call server and cut the longest dialling wait from over 30 seconds to a few seconds.
-
-Automated signed Android builds and tester delivery, and built in-app updates with optional and forced versions.
-
-Built billing features in Go: Stripe webhooks, refund reconciliation twice a day, and call minutes charged from carrier records.
-
-Built a RAG docs assistant with hybrid search, an answer cache and a 65-question test set for search quality, plus a support ticketing system and admin reports.`,
+    description: `I work on two products: an AI API gateway (Go, Vue) and a calling and messaging product, where I own the Flutter mobile app, now in pre-launch development. I have contributed to 180+ tasks across frontend, backend, mobile and infrastructure.`,
+    points: [
+      "Improved call reliability: traced first-call timeouts to a blocking call server and cut the longest dialling wait from over 30 seconds to a few seconds.",
+      "Built a three-tier Android release pipeline that sends each build to testers automatically.",
+      "Built a RAG docs assistant with hybrid search, measured with a 65-question test set.",
+    ],
+    highlights: [
+      {
+        title: "Calling and messaging",
+        points: [
+          "Traced first-call timeouts to a call server that blocked while sending data. The longest dialling wait dropped from over 30 seconds to a few seconds.",
+          "Fixed endless ringing, double ringing, stale incoming-call alerts and duplicate call records.",
+          "Made calls ring on every device at once, stop everywhere when one device declines, and wake the Android app from the background.",
+          "Added voicemail for unanswered calls, with transcripts and translation.",
+          "Fixed failed-SMS handling and stuck number purchases, and delivered texts between the product's own numbers directly.",
+          "Extended the backend from one phone-number provider to several, with per-call routing, backup providers and price comparison (in testing).",
+        ],
+      },
+      {
+        title: "Flutter mobile app",
+        points: [
+          "Redesigned the SMS inbox, chat, call history and number status screens, with search, pinned chats and saved drafts.",
+          "Restructured the app code, splitting the calling module and unifying server requests.",
+          "Hardened the app before launch, including encrypted local contacts and drafts, and fewer permissions.",
+          "Tested calls, voicemail, SMS, payments and number expiry on real phones.",
+        ],
+      },
+      {
+        title: "Release and monitoring",
+        points: [
+          "Built a three-tier Android release pipeline on GitHub Actions: a local Mac runner first (fastest and free), then Codemagic, then GitHub-hosted Linux.",
+          "Sent each build to testers automatically with release notes, and added optional and forced in-app updates.",
+          "Set up Sentry with personal data filtered out, and admin pages for app stability, server logs and call quality.",
+        ],
+      },
+      {
+        title: "AI assistant and support",
+        points: [
+          "Built a RAG docs assistant with hybrid BM25 and vector search, streaming answers, an answer cache and fallback models, measured with a 65-question test set.",
+          "Built a support ticketing system with a two-pane agent workspace, live updates, attachments and automatic replies in the customer's language.",
+          "Set up a searchable English and Chinese docs site with setup guides and tutorial videos.",
+        ],
+      },
+      {
+        title: "Web, admin and payments",
+        points: [
+          "Rebuilt the model marketplace, sign-up flow and user dashboard from design files, for desktop and mobile.",
+          "Built six admin report pages covering user growth, usage and revenue.",
+          "Synced Stripe refunds automatically and fixed redemption-code issues.",
+          "Compared 15+ payment gateways and two rounds of content moderation models to support team decisions.",
+        ],
+      },
+    ],
     technologies: ["Go", "Vue", "Flutter", "Stripe", "RAG", "Codemagic", "Sentry"],
   },
   {
@@ -50,25 +94,83 @@ Built a RAG docs assistant with hybrid search, an answer cache and a 65-question
     year: "May 2025 – Sep 2025",
     role: "Mobile Application Developer Intern",
     company: "iFAST Global Hub AI",
-    description: `Delivered features across two production fintech apps — iFAST Global Bank and FSMOne Singapore — including currency converter, beneficiary management flows, bond market range orders, and account opening enhancements, within Agile sprint cycles.
-
-Independently researched and implemented a complex scroll-over-fullscreen drawer effect for a pre-login UI revamp, delivered within a 2-week timeline; implementation adopted in production.
-
-Proposed and implemented an in-place scroll-to-top interaction for the FAQ search experience to replace a legacy popup design; solution was reviewed, approved, and shipped.
-
-Traced a localization date formatting bug across multiple languages to a shared core library; communicated findings, resulting in appropriate escalation and resolution.
-
-Diagnosed an Android SDK 35/36 edge-to-edge configuration issue; independently researched and implemented the correct opt-out solution, clearing a blocker for the team.`,
+    description: `Built Flutter features for two production fintech apps, iFAST Global Bank and FSMOne Singapore, in Agile sprints.`,
+    points: [
+      "Delivered the currency converter, beneficiary management, bond range orders and account opening enhancements.",
+      "Independently researched and implemented a complex scroll-over-fullscreen drawer effect for a pre-login UI revamp, delivered within a 2-week timeline; implementation adopted in production.",
+      "Proposed and implemented an in-place scroll-to-top interaction for the FAQ search experience to replace a legacy popup design; solution was reviewed, approved, and shipped.",
+      "Traced a localization date formatting bug across multiple languages to a shared core library; communicated findings, resulting in appropriate escalation and resolution.",
+      "Diagnosed an Android SDK 35/36 edge-to-edge configuration issue; independently researched and implemented the correct opt-out solution, clearing a blocker for the team.",
+    ],
     technologies: ["Flutter", "Dart", "Jira", "GitLab", "Agile/Scrum"],
+  },
+  {
+    type: "other",
+    role: "Freelance Full-Stack Developer",
+    company: "Eduplan",
+    description: `Rebuilt a study-planning platform for students in Malaysia from scratch, as the only developer. Work that ran on Google Sheets and Apps Script now sits in one system for students, staff, schools and event partners.`,
+    points: [
+      "Designed role-based consoles for staff, schools and event partners, covering applications, approvals, publishing and reports.",
+      "Built AI reading of school brochures (about 30 seconds each) for staff to approve, instead of typing them in by hand.",
+      "Raised home page mobile PageSpeed from the original site's 85 to 99–100 (lab tests).",
+    ],
+    highlights: [
+      {
+        title: "Student platform",
+        points: [
+          "Course, school and scholarship search, side-by-side comparison, and scholarship matching based on exam results.",
+          "Student accounts, a seven-step application with autosaved drafts, and progress tracking.",
+          "An AI study assistant with streaming answers and in-chat actions, and consent-first ID and results scanning.",
+          "English, Chinese and Malay throughout, plus mini games with points and leaderboards.",
+        ],
+      },
+      {
+        title: "Staff, school and partner consoles",
+        points: [
+          "Separate roles for counsellors, editors, admins, schools and event partners, enforced by database security rules.",
+          "A staff console with dashboards, application review, internal notes, status timelines, catalogue editing and CSV export.",
+          "A school portal where schools upload documents and staff approve each change before it is published.",
+          "An education fair system with seat booking, booth applications, QR check-in and organiser reports.",
+        ],
+      },
+      {
+        title: "Less manual work",
+        points: [
+          "AI reads a school brochure in about 30 seconds and drafts the rows for staff to approve, instead of typing them in by hand.",
+          "Each value carries a page number and confidence score, so staff only check the doubtful ones.",
+          "Approved edits appear on the public site in about 4 seconds, without a redeploy.",
+        ],
+      },
+      {
+        title: "Infrastructure and performance",
+        points: [
+          "Set up Firebase Auth, Firestore, Hosting and security rules, with separate development and live projects.",
+          "Built Cloudflare Workers for chat, events, payments (sandbox), scanning, notifications and the school portal.",
+          "Set up Cloudinary for media, and email with automatic failover between providers.",
+          "Automated releases with GitHub Actions, and capped paid AI calls so costs cannot run away.",
+          "Raised home page mobile PageSpeed from the original site's 85 to 99–100, and cut LCP from 2.8 s to 1.1 s (lab tests).",
+        ],
+      },
+      {
+        title: "Working with the client",
+        points: [
+          "Worked daily with a non-technical co-founder, turning briefs into requirements, task lists and proposals.",
+          "Explained technical options and costs in plain language, and wrote progress reports, user manuals and help videos.",
+        ],
+      },
+    ],
+    technologies: ["Next.js", "TypeScript", "Firebase", "Cloudflare Workers", "Cloudinary", "GitHub Actions"],
   },
   {
     type: "other",
     year: "Mar 2026 – Present",
     role: "Coding & Robotics Trainer",
     company: "Eduvision",
-    description: `Teach a weekly coding and robotics ECA class to primary students at an international school in KL using VEXcode VR.
-
-Guide students through virtual robotics programming challenges, building problem-solving and computational thinking skills in a fun, gamified environment.`,
+    description: `Teach a weekly coding and robotics ECA class to primary students at an international school in KL using VEXcode VR.`,
+    points: [
+      "Guide students through virtual robotics programming challenges.",
+      "Build problem-solving and computational thinking skills in a fun, gamified environment.",
+    ],
     technologies: ["VEXcode VR", "Robotics", "STEM Education"],
   },
   {
@@ -76,9 +178,11 @@ Guide students through virtual robotics programming challenges, building problem
     year: "Jan 2026 – Present",
     role: "STEM Coding Tutor",
     company: "Twin Bears Art Studio",
-    description: `Deliver a weekly Coding & Crafting STEM ECA class using micro:bit for primary students at an international school in KL.
-
-Translate technical programming and electronics concepts for non-technical audiences, making hands-on hardware coding accessible and engaging for young learners.`,
+    description: `Deliver a weekly Coding & Crafting STEM ECA class using micro:bit for primary students at an international school in KL.`,
+    points: [
+      "Translate technical programming and electronics concepts for non-technical audiences.",
+      "Make hands-on hardware coding accessible and engaging for young learners.",
+    ],
     technologies: ["micro:bit", "STEM Education"],
   },
   {
@@ -86,9 +190,12 @@ Translate technical programming and electronics concepts for non-technical audie
     year: "Nov 2025 – Feb 2026",
     role: "Part-Time Python Tutor",
     company: "Elixir Lab · Remote (Singapore)",
-    description: `Designed and delivered a Python coding curriculum for primary school students in Singapore, introduced remotely via live Zoom classes.
-
-Pioneered the curriculum for a new pilot program at a traditional tuition centre — creating engaging slide decks and project-based lessons to simplify complex concepts. Introduced AI and computational thinking concepts to beginners through interactive exercises.`,
+    description: `Designed and delivered a Python coding curriculum for primary school students in Singapore, taught remotely via live Zoom classes.`,
+    points: [
+      "Pioneered the curriculum for a new pilot program at a traditional tuition centre.",
+      "Created engaging slide decks and project-based lessons to simplify complex concepts.",
+      "Introduced AI and computational thinking concepts to beginners through interactive exercises.",
+    ],
     technologies: ["Python", "Teaching", "Curriculum Design"],
   },
   {
@@ -96,21 +203,12 @@ Pioneered the curriculum for a new pilot program at a traditional tuition centre
     year: "Apr 2024 – Dec 2025",
     role: "Enterprise Student Ambassador",
     company: "Asia Pacific University",
-    description: `Supported the planning and execution of campus entrepreneurship initiatives, including Startup Weekend. Assisted with event logistics, participant coordination, and ensuring smooth operations for various student innovation events.`,
+    description: `Supported the planning and execution of campus entrepreneurship initiatives, including Startup Weekend.`,
+    points: [
+      "Assisted with event logistics and participant coordination.",
+      "Ensured smooth operations for various student innovation events.",
+    ],
     technologies: ["Event Coordination", "Logistics", "Teamwork"],
-  },
-  {
-    type: "other",
-    role: "Freelance Full-Stack Developer",
-    company: "Eduplan",
-    description: `Rebuilt a study-planning platform for students in Malaysia as the only developer. The app is in English, Chinese and Malay, with separate areas for students, staff, schools and event partners.
-
-Worked daily with a non-technical co-founder: turned briefs into requirements and task lists, explained technical options in plain language, and reported progress regularly.
-
-Raised home page mobile PageSpeed from the original site's 85 to 99–100 and cut LCP from 2.8 s to 1.1 s (lab tests).
-
-Set up AI reading of university fee documents with per-value confidence and staff review.`,
-    technologies: ["Next.js", "TypeScript", "Firebase", "Cloudflare Workers", "GitHub Actions"],
   },
 ];
 

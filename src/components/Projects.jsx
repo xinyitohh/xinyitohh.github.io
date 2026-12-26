@@ -1,4 +1,6 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useId, useRef } from "react";
+import { useExpand } from "../lib/useExpand";
+import ShowMore from "./ShowMore";
 import { PROJECTS } from "../constants/index";
 
 const MIN_ZOOM = 1;
@@ -238,8 +240,17 @@ const ZoomIcon = () => (
     </svg>
 );
 
-const FeaturedCard = ({ project, onZoom }) => (
-    <div className="rounded-xl border border-indigo-100 overflow-hidden mb-6 bg-white">
+const TAG_PREVIEW = 8;
+
+const FeaturedCard = ({ project, onZoom }) => {
+    const { open, toggle, ref } = useExpand();
+    const id = useId();
+    const [intro, ...rest] = project.description.split("\n\n");
+    const tags = open ? project.technologies : project.technologies.slice(0, TAG_PREVIEW);
+    const hidden = project.technologies.length - tags.length;
+
+    return (
+    <div ref={ref} className="scroll-mt-20 rounded-xl border border-indigo-100 overflow-hidden mb-6 bg-white">
         <div className="p-6">
             <h3 className="text-xl font-bold text-gray-900 mb-2">{project.title}</h3>
             {project.subtitle && (
@@ -248,14 +259,15 @@ const FeaturedCard = ({ project, onZoom }) => (
                 </span>
             )}
             <p className="text-gray-600 text-sm leading-relaxed whitespace-pre-line mb-5">
-                {project.description}
+                {open ? project.description : intro}
             </p>
             <div className="flex flex-wrap gap-1.5 mb-5">
-                {project.technologies.map((tech, i) => (
+                {tags.map((tech, i) => (
                     <span key={i} className="px-2.5 py-0.5 bg-indigo-100 text-indigo-700 rounded-full text-xs font-medium">
                         {tech}
                     </span>
                 ))}
+                {hidden > 0 && <span className="px-1 py-0.5 text-xs text-gray-500">+{hidden} more</span>}
             </div>
             <div className="flex gap-2 flex-wrap">
                 {project.github && (
@@ -287,7 +299,8 @@ const FeaturedCard = ({ project, onZoom }) => (
                                 <img
                                     src={s.src}
                                     alt={s.label}
-                                    className="h-64 w-auto object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                                    loading="lazy"
+                                    className="h-64 w-auto min-w-28 bg-gray-100 object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                                 />
                                 <div className="absolute inset-0 rounded-lg bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
                                     <span className="opacity-0 group-hover:opacity-100 transition-all duration-200 bg-white/90 text-gray-700 text-xs px-2.5 py-1.5 rounded-full shadow-sm flex items-center gap-1">
@@ -305,8 +318,8 @@ const FeaturedCard = ({ project, onZoom }) => (
             </div>
         )}
 
-        {project.architectureImg && (
-            <div className="border-t border-gray-100">
+        {open && project.architectureImg && (
+            <div id={id} className="border-t border-gray-100">
                 <div className="p-6 pb-4">
                     <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Architecture</p>
                     <p className="text-gray-600 text-sm leading-relaxed whitespace-pre-line">
@@ -328,8 +341,14 @@ const FeaturedCard = ({ project, onZoom }) => (
                 </div>
             </div>
         )}
+        {(rest.length > 0 || project.architectureImg) && (
+            <div className="border-t border-gray-100 px-6 py-3">
+                <ShowMore open={open} onToggle={toggle} controls={id} more="Show details and architecture" />
+            </div>
+        )}
     </div>
-);
+    );
+};
 
 const ProjectCard = ({ project }) => (
     <div className="flex flex-col rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow bg-white">
@@ -370,7 +389,7 @@ const Projects = () => {
     const rest = PROJECTS.filter(p => !p.featured);
 
     return (
-        <section className="max-w-4xl mx-auto px-6 py-16 border-t border-gray-100">
+        <section id="projects" className="max-w-4xl mx-auto px-6 py-12 sm:py-16 border-t border-gray-100">
             <h2 className="text-2xl font-bold text-gray-900 mb-10">Projects</h2>
             {featured.map((p, i) => (
                 <FeaturedCard key={i} project={p} onZoom={(images, currentIndex, title) => setLightbox({ images, currentIndex, title })} />

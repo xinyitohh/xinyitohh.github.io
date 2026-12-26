@@ -4,7 +4,7 @@ import { ABOUT_TEXT } from "../constants/index";
 
 const About = () => {
   return (
-    <section className="max-w-4xl mx-auto px-6 py-16 border-t border-gray-100">
+    <section id="about" className="max-w-4xl mx-auto px-6 py-12 sm:py-16 border-t border-gray-100">
       <h2 className="text-2xl font-bold text-gray-900 mb-8">About</h2>
       <div className="flex flex-col sm:flex-row items-stretch gap-8">
         <img
@@ -18,7 +18,7 @@ const About = () => {
         <img
           src={nature}
           alt="nature"
-          className="w-full sm:w-44 rounded-2xl object-cover flex-shrink-0"
+          className="w-full h-40 sm:h-auto sm:w-44 rounded-2xl object-cover flex-shrink-0"
         />
       </div>
     </section>
