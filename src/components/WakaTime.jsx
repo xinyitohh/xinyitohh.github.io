@@ -490,14 +490,6 @@ const WakaTime = () => {
     <section className="max-w-4xl mx-auto px-6 py-16 border-t border-gray-100">
       <div className="flex items-baseline justify-between mb-2">
         <h2 className="text-2xl font-bold text-gray-900">Coding time</h2>
-        <a
-          href="https://wakatime.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm text-gray-400 hover:text-indigo-500 transition-colors"
-        >
-          WakaTime ↗
-        </a>
       </div>
       <p className="text-sm text-gray-400 mb-4">
         Tracked automatically while I code. {PROXY ? "Updates every few minutes." : "Updates daily."}
