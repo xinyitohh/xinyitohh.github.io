@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { LANGUAGE_ICONS } from "../constants/skillIcons";
 import { iconFor } from "../constants/wakaIcons";
+import { modelCost } from "../lib/aiCost";
 
 // Public WakaTime "Embeddable Charts" JSON links (no API key involved).
 // A link's date range is fixed when you create it on wakatime.com, so each range has
@@ -94,7 +95,10 @@ const demoData = () => {
           human_additions: Math.round(lines * 0.62),
           ai_additions: Math.round(lines * 0.38),
           ai_sessions: h > 0 ? 1 + (i % 3) : 0,
-          ai_model_total_cost: h * 0.35,
+          ai_model_breakdown: ["Sonnet", "GPT", "DeepSeek", "Opencode-Cli", "Opus", "Codex-Vscode"].map((name, k) => ({
+            name, lines: Math.round((lines * 0.38) / (k + 2)), cost: h * 0.05,
+            input_tokens: h * 2000, cached_input_tokens: h * 90000, output_tokens: h * 800,
+          })),
         },
       };
     });
@@ -229,7 +233,6 @@ const aiStats = (days) => {
     ai += g.ai_additions ?? 0;
     human += g.human_additions ?? 0;
     sessions += g.ai_sessions ?? 0;
-    cost += g.ai_model_total_cost ?? 0;
     tokensIn += (g.ai_input_tokens ?? 0) + (g.ai_cached_input_tokens ?? 0);
     tokensOut += g.ai_output_tokens ?? 0;
     prompts += g.ai_prompt_events_total ?? 0;
@@ -237,7 +240,9 @@ const aiStats = (days) => {
     for (const m of g.ai_model_breakdown ?? []) {
       const cur = models.get(m.name) ?? { name: m.name, lines: 0, cost: 0 };
       cur.lines += m.lines ?? 0;
-      cur.cost += m.cost ?? 0;
+      const usd = modelCost(m); // null: unknown, left out of the total
+      cur.cost += usd ?? 0;
+      cost += usd ?? 0;
       models.set(m.name, cur);
     }
   }
@@ -245,7 +250,9 @@ const aiStats = (days) => {
     ai, human, sessions, cost, lines: ai + human,
     tokens: tokensIn + tokensOut, tokensIn, tokensOut, prompts,
     avgPrompt: prompts ? promptChars / prompts : 0,
-    models: [...models.values()].sort((x, y) => y.lines - x.lines),
+    models: [...models.values()]
+      .filter((m) => m.lines > 0 || m.cost >= 0.01)
+      .sort((x, y) => y.lines - x.lines),
   };
 };
 
@@ -284,17 +291,17 @@ const MiniStat = ({ label, value, sub }) => (
 );
 
 // One row of a breakdown list (languages, editors, categories, OS).
-const BreakdownRow = ({ item, Icon, iconClass = "text-gray-500" }) => {
+const BreakdownRow = ({ item, Icon, iconClass = "text-gray-500", short = false }) => {
   const time = item.total_seconds > 0 ? hoursText(item.total_seconds) : null;
   return (
-    <div>
-      <div className="flex items-center gap-2 mb-1.5">
+    <div className="min-w-0" title={short && time ? `${item.name}: ${time}` : undefined}>
+      <div className={`flex items-center mb-1.5 ${short ? "gap-1.5" : "gap-2"}`}>
         <span className={`w-5 h-5 flex items-center justify-center flex-shrink-0 ${iconClass}`}>
           {Icon ? <Icon size={18} /> : <span className="w-2 h-2 rounded-full bg-gray-300" />}
         </span>
-        <span className="text-sm font-medium text-gray-700 truncate">{item.name}</span>
+        <span className={`${short ? "text-[13px]" : "text-sm"} font-medium text-gray-700 truncate`}>{item.name}</span>
         <span className="ml-auto text-xs text-gray-400 tabular-nums">
-          {time && <span className="mr-2">{time}</span>}
+          {time && !short && <span className="mr-2">{time}</span>}
           <span className="font-semibold text-gray-600">{Math.round(item.percent)}%</span>
         </span>
       </div>
@@ -447,7 +454,7 @@ const WakaTime = () => {
   const dense = range === "30d" || range === "1y";
   const gap = range === "1y" ? "gap-px" : range === "30d" ? "gap-[3px]" : "gap-2";
 
-  const topLangs = topItems(data[range]?.langs);
+  const topLangs = topItems(data[range]?.langs, 10);
 
   // Derived cards need per-day data. "All time" has none, so it borrows the last
   // 12 months from the year link.
@@ -618,9 +625,9 @@ const WakaTime = () => {
         <Card className="md:col-span-2">
           <CardTitle>Top languages</CardTitle>
           {topLangs.length > 0 ? (
-            <div className="space-y-4" key={range}>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-3.5" key={range}>
               {topLangs.map((l) => (
-                <BreakdownRow key={l.name} item={l} Icon={LANGUAGE_ICONS[l.name]} />
+                <BreakdownRow key={l.name} item={l} Icon={LANGUAGE_ICONS[l.name]} short />
               ))}
             </div>
           ) : (
@@ -669,13 +676,13 @@ const WakaTime = () => {
               </div>
               <div className="grid grid-cols-2 gap-x-4 gap-y-4 mt-5">
                 {ai.tokens > 0 && <MiniStat label="Tokens" value={compact(ai.tokens)} sub={<><span className="block">{compact(ai.tokensIn)} in</span><span className="block">{compact(ai.tokensOut)} out</span></>} />}
-                {ai.cost > 0 && <MiniStat label="AI spend" value={`$${ai.cost.toFixed(2)}`} />}
+                {ai.cost > 0 && <MiniStat label="Est. AI cost" value={`$${ai.cost.toFixed(2)}`} />}
                 {ai.prompts > 0 && <MiniStat label="Prompts" value={num(ai.prompts)} sub={`${num(ai.avgPrompt)} chars on average`} />}
                 <MiniStat label="Sessions" value={num(ai.sessions)} />
               </div>
               {ai.models.length > 0 && (
                 <div className="space-y-1.5 mt-5 pt-4 border-t border-gray-100">
-                  {ai.models.slice(0, 4).map((m) => (
+                  {ai.models.map((m) => (
                     <p key={m.name} className="flex justify-between text-xs text-gray-500">
                       <span className="font-medium text-gray-700">{m.name}</span>
                       <span className="tabular-nums">{num(m.lines)} lines{m.cost > 0 && ` · $${m.cost.toFixed(2)}`}</span>
@@ -696,14 +703,14 @@ const WakaTime = () => {
           {ai.lines === 0 && (
             <p className="text-xs text-gray-400 mt-3">
               {num(ai.sessions)} AI session{ai.sessions === 1 ? "" : "s"}
-              {ai.cost > 0 && ` · $${ai.cost.toFixed(2)} spent`}
+              {ai.cost > 0 && ` · about $${ai.cost.toFixed(2)}`}
             </p>
           )}
         </Card>
 
         {EXTRAS.map((x) => {
           const list = data.extras?.[x.key]?.[range];
-          const items = topItems(list, 4);
+          const items = topItems(list, 8);
           return (
             <Card key={x.key}>
               <CardTitle sub={cfg.long.toLowerCase()}>{x.title}</CardTitle>

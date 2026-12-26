@@ -1,0 +1,12 @@
+{
+  "deepseekFlash": {
+    "input": 0.15,
+    "cache_read": 0.003,
+    "output": 0.6
+  },
+  "codex": {
+    "input": 2,
+    "cache_read": 0.1,
+    "output": 10
+  }
+}

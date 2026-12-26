@@ -9,7 +9,8 @@
     "fetch:github": "node scripts/fetch-github.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run fetch:github && npm run build",
+    "fetch:prices": "node scripts/fetch-prices.mjs",
+    "predeploy": "npm run fetch:github && npm run fetch:prices && npm run build",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
