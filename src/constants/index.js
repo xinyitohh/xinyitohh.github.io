@@ -56,6 +56,7 @@ export const EXPERIENCES = [
         title: "Flutter mobile app",
         points: [
           "Redesigned the SMS inbox, chat, call history and number status screens, with search, pinned chats and saved drafts.",
+          "Connected Flutter to native Android code in Kotlin through MethodChannel, for incoming-call screens, background calling and runtime permissions.",
           "Restructured the app code, splitting the calling module and unifying server requests.",
           "Hardened the app before launch, including encrypted local contacts and drafts, and fewer permissions.",
           "Tested calls, voicemail, SMS, payments and number expiry on real phones.",
@@ -87,7 +88,7 @@ export const EXPERIENCES = [
         ],
       },
     ],
-    technologies: ["Go", "Vue", "Flutter", "Stripe", "RAG", "Codemagic", "Sentry"],
+    technologies: ["Go", "Vue", "Flutter", "Kotlin", "Stripe", "RAG", "Codemagic", "Sentry"],
   },
   {
     type: "work",
